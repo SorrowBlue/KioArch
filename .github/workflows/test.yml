@@ -42,7 +42,7 @@ jobs:
         run: ./gradlew :kioarch:jvmTest :kioarch:testAndroidHostTest :kioarch:jsNodeTest :kioarch:wasmJsTest --continue
       - name: Upload Test Report
         if: cancelled() != true
-        uses: dorny/test-reporter@v3.2.0
+        uses: dorny/test-reporter@v3.3.3
         with:
           name: 'Unit Test'
           path: '**/build/test-results/*/TEST-*.xml'
@@ -80,7 +80,7 @@ jobs:
         run: ./gradlew :kioarch:iosSimulatorArm64Test -Pios.simulatorOnly=true --continue
       - name: Upload Test Report
         if: cancelled() != true
-        uses: dorny/test-reporter@v3.2.0
+        uses: dorny/test-reporter@v3.3.3
         with:
           name: 'iOS Test'
           path: '**/build/test-results/*/TEST-*.xml'
@@ -120,7 +120,7 @@ jobs:
           --continue
       - name: Upload Test Report
         if: cancelled() != true
-        uses: dorny/test-reporter@v3.2.0
+        uses: dorny/test-reporter@v3.3.3
         with:
           name: 'Instrumentation Test'
           path: '**/build/outputs/*Test-results/**/TEST-*.xml'
